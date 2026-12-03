@@ -1,10 +1,3 @@
-"""Absolute Cinema — aplikasi loket Tkinter dan PostgreSQL untuk proyek OOP.
-
-Jalankan kelompok_XX_database.sql di DBeaver terlebih dahulu.
-Windows: python -m pip install psycopg2-binary bcrypt
-         python Absolute_Cinema_Tkinter.py
-"""
-
 from __future__ import annotations
 
 import math
@@ -119,8 +112,7 @@ class Pengguna:
 
 class BioskopDB:
     """Satu transaksi per operasi pengguna. Data yang ditampilkan berasal dari PostgreSQL."""
-
-    def __init__(self, host, port, database, user, password, skema="kelompok_xx"):
+    def __init__(self, host, port, database, user, password, skema="kelompok_05"):
         if not skema or "\x00" in skema or len(skema.encode("utf-8")) > 63:
             raise AturanBooking("Isi nama skema proyek seperti yang tertera di DBeaver.")
         self.__skema = skema
@@ -170,7 +162,7 @@ class BioskopDB:
             if not info["oid_pesanan"] or len({r["proname"] for r in prosedur}) != 4:
                 raise AturanBooking(
                     f"Periksa database {info['db']} dan skema {self.__skema}. Loket memerlukan tabel "
-                    "pemesanan dan empat prosedur pr_ dari kelompok_XX_database.sql."
+                    "pemesanan dan empat prosedur pr_ dari kelompok_05_database.sql."
                 )
             # Setelah ALTER SCHEMA, prosedur dapat masih menunjuk tabel di skema lama.
             for jalur in {r["jalur"] for r in prosedur if r["jalur"]}:
@@ -321,7 +313,6 @@ class BioskopDB:
             head = c.fetchone()
             if not head:
                 raise AturanBooking("Pesanan tidak ditemukan untuk akun ini.")
-            # Kueri portabel untuk mengecek ID ini dari sesi DBeaver yang terpisah.
             head["sql_dbeaver"] = sql.SQL(
                 """SELECT current_database() AS database_aktif, inet_server_addr() AS ip_server,
        inet_server_port() AS port_server, {skema_teks} AS skema,
@@ -360,8 +351,6 @@ LEFT JOIN {skema}.pembayaran b USING (id_pemesanan);"""
             )
             return head, tiket, c.fetchall()
 
-
-# Bahasa tampilan dan tema.
 HARI = ("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
 BULAN = ("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des")
 BG, PANEL, LIFT, LINE = "#101b1c", "#182829", "#233739", "#375254"
@@ -397,8 +386,6 @@ def warna(a, b, rasio):
     cb = bytes.fromhex(b[1:])
     return "#" + "".join(f"{round(x*(1-rasio)+y*rasio):02x}" for x, y in zip(ca, cb))
 
-
-# Ilustrasi vektor asli. Seluruh poster digambar di Canvas dan ikut dalam file Python ini.
 POSTER = {
     "Langit di Atas Kota": ("kota", "#bd704f", "#ffcf80", "#233f44"),
     "Jejak Pagi": ("hutan", "#6c927d", "#edb979", "#183a35"),

@@ -1,8 +1,8 @@
 # Absolute Cinema • proyek kelas dan praktikum
 
 ## Menjalankan proyek
-1. Di DBeaver hubungkan PostgreSQL ke database absolute_cinema atau database pilihan. Buka kelompok_XX_database.sql pada koneksi itu. Jalankan semua perintah dengan Alt+X. Skema proyek laporan adalah kelompok_xx. Skema dari versi sebelumnya terpisah. Skrip dapat dijalankan ulang untuk menambah jadwal ke depan. 
-2. Empat file kelompok_XX_NIM1.sql hingga NIM4.sql berisi fungsi dan prosedur per anggota yang juga dipasang oleh berkas kelompok. Jalankan sesudah skrip kelompok jika ingin memuat ulang per anggota.
+1. Di DBeaver hubungkan PostgreSQL ke database absolute_cinema atau database pilihan. Buka kelompok_05_database.sql pada koneksi itu. Jalankan semua perintah dengan Alt+X. Skema proyek laporan adalah kelompok_05. Skema dari versi sebelumnya terpisah. Skrip dapat dijalankan ulang untuk menambah jadwal ke depan. 
+2. Empat file kelompok_05_01082250024.sql hingga 01082250018.sql berisi fungsi dan prosedur per anggota yang juga dipasang oleh berkas kelompok. Jalankan sesudah skrip kelompok jika ingin memuat ulang per anggota.
 3. Dari folder kode, jalankan perintah PowerShell berikut.
    
        python -m venv .venv
